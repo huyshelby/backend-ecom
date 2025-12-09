@@ -20,7 +20,7 @@ export function requireAuth(req: Request, res: Response, next: NextFunction) {
   if (!token) return res.status(401).json({ message: "Unauthorized" });
 
   try {
-    const payload = jwt.verify(token, ENV.JWT_SECRET) as JwtPayload;
+    const payload = jwt.verify(token, ENV.JWT_SECRET) as JwtPayload; // xác minh token
     req.user = payload;
     next();
   } catch {

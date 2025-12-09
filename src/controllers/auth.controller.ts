@@ -37,7 +37,7 @@ export async function login(req: Request, res: Response) {
   const { email, password } = res.locals.validated.body;
   const user = await findUserByEmail(email);
   if (!user) return res.status(401).json({ message: "Invalid credentials" });
-
+  // so sánh password
   const ok = await bcrypt.compare(password, user.password);
   if (!ok) return res.status(401).json({ message: "Invalid credentials" });
 
